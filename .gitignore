@@ -1,0 +1,17 @@
+# Gradle & Android build artifacts
+.gradle/
+build/
+design-system/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp

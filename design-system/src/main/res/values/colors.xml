@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="even_splash_background">#EFE6DB</color>
+    <color name="even_paper_surface">#FAF7F2</color>
+    <color name="even_paper_ink">#231F1C</color>
+    <color name="even_charcoal_surface">#1A1816</color>
+    <color name="even_charcoal_ink">#F3EDE5</color>
+    <color name="even_sage_light">#3E7A5A</color>
+    <color name="even_sage_dark">#79BC95</color>
+    <color name="even_amber_light">#C27D2C</color>
+    <color name="even_amber_dark">#E4A758</color>
+    <color name="even_terracotta_light">#C45B47</color>
+    <color name="even_terracotta_dark">#E58673</color>
+</resources>
