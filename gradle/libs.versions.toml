@@ -4,6 +4,7 @@ kotlin = "2.2.10"
 composeBom = "2026.06.01"
 glance = "1.1.1"
 junit = "4.13.2"
+mavenPublish = "0.37.0"
 
 [libraries]
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
@@ -16,3 +17,4 @@ junit = { group = "junit", name = "junit", version.ref = "junit" }
 [plugins]
 android-library = { id = "com.android.library", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+vanniktech-maven-publish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublish" }

@@ -1,4 +1,4 @@
-package com.even.designsystem.widget
+package io.github.svijaykoushik.designsystem.widget
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp

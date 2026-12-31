@@ -1,4 +1,4 @@
-package com.even.designsystem.theme
+package io.github.svijaykoushik.designsystem.theme
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf

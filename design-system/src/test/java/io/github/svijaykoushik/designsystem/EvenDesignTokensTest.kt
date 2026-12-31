@@ -1,17 +1,17 @@
-package com.even.designsystem
+package io.github.svijaykoushik.designsystem
 
-import com.even.designsystem.theme.CharcoalInk
-import com.even.designsystem.theme.CharcoalSurface
-import com.even.designsystem.theme.DarkEvenColors
-import com.even.designsystem.theme.EvenDarkColorScheme
-import com.even.designsystem.theme.EvenLightColorScheme
-import com.even.designsystem.theme.EvenTypography
-import com.even.designsystem.theme.LightEvenColors
-import com.even.designsystem.theme.PaperInk
-import com.even.designsystem.theme.PaperSurface
-import com.even.designsystem.theme.SageDark
-import com.even.designsystem.theme.SageLight
-import com.even.designsystem.theme.TabularFeature
+import io.github.svijaykoushik.designsystem.theme.CharcoalInk
+import io.github.svijaykoushik.designsystem.theme.CharcoalSurface
+import io.github.svijaykoushik.designsystem.theme.DarkEvenColors
+import io.github.svijaykoushik.designsystem.theme.EvenDarkColorScheme
+import io.github.svijaykoushik.designsystem.theme.EvenLightColorScheme
+import io.github.svijaykoushik.designsystem.theme.EvenTypography
+import io.github.svijaykoushik.designsystem.theme.LightEvenColors
+import io.github.svijaykoushik.designsystem.theme.PaperInk
+import io.github.svijaykoushik.designsystem.theme.PaperSurface
+import io.github.svijaykoushik.designsystem.theme.SageDark
+import io.github.svijaykoushik.designsystem.theme.SageLight
+import io.github.svijaykoushik.designsystem.theme.TabularFeature
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

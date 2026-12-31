@@ -1,4 +1,4 @@
-package com.even.designsystem.theme
+package io.github.svijaykoushik.designsystem.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

@@ -1,4 +1,4 @@
-name: Test & Publish to GitHub Packages
+name: Test & Publish to Maven Central
 
 on:
   push:
@@ -15,7 +15,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   verify:
@@ -63,8 +62,10 @@ jobs:
             echo "value=${TAG#v}" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Publish to GitHub Packages
+      - name: Publish to Maven Central
         env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :design-system:publishReleasePublicationToGitHubPackagesRepository -PreleaseVersion=${{ steps.version.outputs.value }}
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: ./gradlew :design-system:publishToMavenCentral --no-configuration-cache -PreleaseVersion=${{ steps.version.outputs.value }}

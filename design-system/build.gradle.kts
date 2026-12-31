@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
-    `maven-publish`
+    alias(libs.plugins.vanniktech.maven.publish)
 }
 
 val libraryVersion = findProperty("releaseVersion")?.toString()
@@ -9,7 +9,7 @@ val libraryVersion = findProperty("releaseVersion")?.toString()
     ?: "1.0.0"
 
 android {
-    namespace = "com.even.designsystem"
+    namespace = "io.github.svijaykoushik.designsystem"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -29,12 +29,6 @@ android {
     buildFeatures {
         compose = true
     }
-
-    publishing {
-        singleVariant("release") {
-            withSourcesJar()
-        }
-    }
 }
 
 kotlin {
@@ -51,34 +45,40 @@ dependencies {
     testImplementation(libs.junit)
 }
 
-afterEvaluate {
-    publishing {
-        publications {
-            create<MavenPublication>("release") {
-                from(components["release"])
-                groupId = "com.even"
-                artifactId = "even-design-system"
-                version = libraryVersion
+mavenPublishing {
+    publishToMavenCentral(automaticRelease = true)
+    val hasSigningKey = findProperty("signingInMemoryKey") != null ||
+        findProperty("signing.keyId") != null ||
+        !System.getenv("ORG_GRADLE_PROJECT_signingInMemoryKey").isNullOrBlank()
+    if (hasSigningKey) {
+        signAllPublications()
+    }
 
-                pom {
-                    name.set("Even Design System")
-                    description.set("Shared Material You design tokens, Compose theme, typography, and Glance widget tokens for Even apps.")
-                    url.set("https://github.com/svijaykoushik/even-design-system")
-                }
+    coordinates("io.github.svijaykoushik", "even-design-system", libraryVersion)
+
+    pom {
+        name.set("Even Design System")
+        description.set("Shared Material You design tokens, Compose theme, typography, and Glance widget tokens for Even apps.")
+        inceptionYear.set("2026")
+        url.set("https://github.com/svijaykoushik/even-design-system")
+        licenses {
+            license {
+                name.set("The Apache License, Version 2.0")
+                url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+                distribution.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
             }
         }
-
-        repositories {
-            maven {
-                name = "GitHubPackages"
-                url = uri("https://maven.pkg.github.com/svijaykoushik/even-design-system")
-                credentials {
-                    username = findProperty("gpr.user")?.toString()
-                        ?: System.getenv("GITHUB_ACTOR")
-                    password = findProperty("gpr.key")?.toString()
-                        ?: System.getenv("GITHUB_TOKEN")
-                }
+        developers {
+            developer {
+                id.set("svijaykoushik")
+                name.set("Vijay Koushik")
+                url.set("https://github.com/svijaykoushik")
             }
+        }
+        scm {
+            url.set("https://github.com/svijaykoushik/even-design-system")
+            connection.set("scm:git:git://github.com/svijaykoushik/even-design-system.git")
+            developerConnection.set("scm:git:ssh://git@github.com/svijaykoushik/even-design-system.git")
         }
     }
 }
